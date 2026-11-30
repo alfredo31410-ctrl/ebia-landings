@@ -84,7 +84,10 @@ export function ActiveCampaignForm({
       previousCallback?.(id);
       const submittedForm = document.getElementById(`_form_${id}_`);
       if (!submittedForm || !root.current?.contains(submittedForm)) return;
-      if (campaign === "excel-con-inteligencia-artificial") {
+      if (
+        campaign === "excel-con-inteligencia-artificial" ||
+        campaign === "ia-desde-cero"
+      ) {
         const scope = window.sessionStorage.getItem(`ebia:lead-scope:${campaign}`) || campaign;
         // ActiveCampaign ya confirmó el envío: aquí es donde corresponde Lead.
         trackMetaEvent("Lead", scope, {
@@ -145,7 +148,8 @@ export function ActiveCampaignForm({
         persistAttributionCookie();
       if (
         campaign !== "excel-con-inteligencia-artificial" &&
-        campaign !== "libro-con-ia"
+        campaign !== "libro-con-ia" &&
+        campaign !== "ia-desde-cero"
       ) {
         trackMetaEventWhenReady(
           "RegistrationStart",
@@ -160,7 +164,10 @@ export function ActiveCampaignForm({
       }
       setError(null);
       setIsSubmitting(true);
-      if (campaign === "excel-con-inteligencia-artificial") {
+      if (
+        campaign === "excel-con-inteligencia-artificial" ||
+        campaign === "ia-desde-cero"
+      ) {
         const leadScope = `${campaign}:${crypto.randomUUID()}`;
         try { window.sessionStorage.setItem(`ebia:lead-scope:${campaign}`, leadScope); } catch {}
       } else {

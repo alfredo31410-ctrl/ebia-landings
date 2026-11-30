@@ -7,7 +7,9 @@ import { trackMetaEventWhenReady } from "@/lib/integrations/meta-pixel";
 
 export function ThankYouPage({ campaign, registration }: { campaign: LandingCampaign; registration: RegistrationToken | null }) {
   const requiresWhatsAppCompletion = campaign.slug === "excel-con-inteligencia-artificial";
+  const tracksOnFormConfirmation = campaign.slug === "ia-desde-cero";
   useEffect(() => {
+    if (tracksOnFormConfirmation) return;
     if (!registration && !requiresWhatsAppCompletion) return;
     // El id del registro forma parte de la clave persistente: recargar o abrir
     // otra pestaña no vuelve a enviar la conversión para el mismo registro.
@@ -16,13 +18,11 @@ export function ThankYouPage({ campaign, registration }: { campaign: LandingCamp
       try { scope = window.sessionStorage.getItem(`ebia:lead-scope:${campaign.slug}`) || scope; } catch {}
     }
     return trackMetaEventWhenReady(campaign.conversionEvent ?? "CompleteRegistration", scope, { content_name: campaign.integrations.metaContentName, content_category: "Registro ActiveCampaign", status: "completed", value: 0, currency: "MXN" });
-  }, [campaign.conversionEvent, campaign.integrations.metaContentName, campaign.slug, registration, requiresWhatsAppCompletion]);
+  }, [campaign.conversionEvent, campaign.integrations.metaContentName, campaign.slug, registration, requiresWhatsAppCompletion, tracksOnFormConfirmation]);
 
   if (!registration && !requiresWhatsAppCompletion) return <InvalidThankYou campaign={campaign} />;
   const event = campaign.event;
-  const whatsappHref = requiresWhatsAppCompletion
-    ? `/landings/${campaign.slug}/api/whatsapp/redirect`
-    : `/landings/${campaign.slug}/unirse-whatsapp`;
+  const whatsappHref = `/landings/${campaign.slug}/api/whatsapp/redirect`;
   return <main className={`thanks-flow${requiresWhatsAppCompletion ? " thanks-flow--excel" : ""}`} data-campaign={campaign.slug}>
     <div className="thanks-background" aria-hidden="true" />
     <div className="shell thanks-container"><section className="thanks-panel">

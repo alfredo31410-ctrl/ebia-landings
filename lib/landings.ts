@@ -116,6 +116,7 @@ export const campaigns = {
       activeCampaignFormId: "412",
       metaContentName: "IA desde cero",
     },
+    conversionEvent: "Lead",
     event: {
       startsAt: "2026-12-08T13:00:00-06:00",
       displayDate: "martes 8 de diciembre de 2026",
