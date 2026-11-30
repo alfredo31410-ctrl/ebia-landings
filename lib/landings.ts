@@ -79,8 +79,8 @@ export const campaigns = {
     secondaryCta: "Explorar el contenido",
     microcopy: "Registro gratuito · Clase en línea para principiantes",
     facts: [
-      { label: "Fecha", value: "12 DE AGOSTO DE 2026" },
-      { label: "Hora", value: "11:00 A. M." },
+      { label: "Fecha", value: "MARTES 8 DE DICIEMBRE DE 2026" },
+      { label: "Hora", value: "1:00 P. M." },
       { label: "Zona", value: "hora de Ciudad de México" },
       { label: "Modalidad", value: "EN LÍNEA" },
     ],
@@ -113,13 +113,13 @@ export const campaigns = {
       ],
     },
     integrations: {
-      activeCampaignFormId: "297",
+      activeCampaignFormId: "412",
       metaContentName: "IA desde cero",
     },
     event: {
-      startsAt: "2026-08-12T11:00:00-06:00",
-      displayDate: "12 de agosto de 2026",
-      displayTime: "11:00 a. m.",
+      startsAt: "2026-12-08T13:00:00-06:00",
+      displayDate: "martes 8 de diciembre de 2026",
+      displayTime: "1:00 p. m.",
       displayTimeZone: "hora de Ciudad de México",
       endsAt: null,
       registrationClosesAt: null,

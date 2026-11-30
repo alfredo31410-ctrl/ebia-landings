@@ -1,4 +1,3 @@
 export const landingConfig = {
-  // Esta campaña no tiene un grupo versionado actualmente.
-  whatsappGroupUrl: null,
+  whatsappGroupUrl: "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR",
 } as const;

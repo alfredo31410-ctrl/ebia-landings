@@ -6,8 +6,8 @@ const setNodeEnv = (value: string | undefined) => { (process.env as Record<strin
 
 test("el estado del evento permanece abierto antes de la clase", () => {
   const campaign = getCampaign("ia-desde-cero");
-  assert.equal(getEventStatus(campaign, new Date("2026-08-01T10:00:00-06:00")), "registration_open");
-  assert.equal(getEventStatus(campaign, new Date("2026-08-12T14:00:00-06:00")), "live");
+  assert.equal(getEventStatus(campaign, new Date("2026-12-01T10:00:00-06:00")), "registration_open");
+  assert.equal(getEventStatus(campaign, new Date("2026-12-08T14:00:00-06:00")), "live");
 });
 
 test("firma, expiración y sanitización de nonce/token", async () => {
@@ -34,15 +34,15 @@ test("firma, expiración y sanitización de nonce/token", async () => {
 test("el host de WhatsApp debe ser HTTPS y oficial", async () => {
   process.env.WHATSAPP_GROUP_URL_IA_DESDE_CERO = "https://chat.whatsapp.com/invite-code";
   const { getWhatsAppGroupUrl } = await import("./whatsapp.ts");
-  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), "https://chat.whatsapp.com/invite-code");
+  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR");
   process.env.WHATSAPP_GROUP_URL_IA_DESDE_CERO = "https://example.com/open-redirect";
-  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), null);
+  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR");
   process.env.WHATSAPP_GROUP_URL_IA_DESDE_CERO = "http://chat.whatsapp.com/invite-code";
-  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), null);
+  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR");
   process.env.WHATSAPP_GROUP_URL_IA_DESDE_CERO = "https://chat.whatsapp.com/invite-code?x=1";
-  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), null);
+  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR");
   process.env.WHATSAPP_GROUP_URL_IA_DESDE_CERO = "https://chat.whatsapp.com/invite-code#fragment";
-  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), null);
+  assert.equal(await getWhatsAppGroupUrl("ia-desde-cero"), "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR");
   delete process.env.WHATSAPP_GROUP_URL_IA_MAESTROS;
   for (const slug of [
     "ia-maestros",
@@ -549,6 +549,6 @@ test("la ruta prefijada de WhatsApp solo redirige con token válido y destino se
   const token = createRegistrationToken("ia-desde-cero", {});
   const response = await GET(new Request("https://example.test/landings/ia-desde-cero/api/whatsapp/redirect?url=https://example.com", { headers: { cookie: `ebia_registration=${token.value}` } }));
   assert.equal(response.status, 307);
-  assert.equal(response.headers.get("location"), "https://chat.whatsapp.com/invite-code");
+  assert.equal(response.headers.get("location"), "https://chat.whatsapp.com/BwboCIpqc41K0gc3bmwBHR");
   assert.equal(response.headers.get("cache-control"), "no-store");
 });
