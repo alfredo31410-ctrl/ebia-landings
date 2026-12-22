@@ -1,11 +1,32 @@
 "use client";
 
+import { useEffect } from "react";
 import { Brand } from "@/app/components/Brand";
+import { persistAttributionCookie } from "@/lib/attribution";
+import { trackMetaEventWhenReady } from "@/lib/integrations/meta-pixel";
 import styles from "./thanks.module.css";
 
 const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/LhQlJ0O8KogLWnYICC0de3";
 
 export function PowerPointThankYou() {
+  useEffect(() => {
+    persistAttributionCookie();
+    return trackMetaEventWhenReady(
+      "Lead",
+      "power-point-desde-cero",
+      {
+        content_name:
+          "PowerPoint desde Cero: ¡Aprende a crear presentaciones increíbles con IA!",
+        content_category: "Cliente potencial",
+        status: "confirmed",
+        value: 0,
+        currency: "MXN",
+      },
+      "persistent",
+      40,
+    );
+  }, []);
+
   return (
     <main className={styles.page}>
       <header className={styles.header}>
