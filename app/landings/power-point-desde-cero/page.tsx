@@ -34,7 +34,7 @@ export default function PowerPointDesdeCeroPage() {
       <div className={styles.liveBar}>CLASE GRATUITA EN LÍNEA · MARTES 29 DE DICIEMBRE · 1:00 P. M. CDMX</div>
       <header className={styles.header}>
         <Brand />
-        <a className={styles.headerCta} href="#registro">REGISTRARME GRATIS</a>
+        <a className={styles.headerCta} href="#formulario">REGISTRARME GRATIS</a>
       </header>
 
       <section className={styles.hero}>
@@ -45,7 +45,7 @@ export default function PowerPointDesdeCeroPage() {
             Organiza tus ideas, crea presentaciones que conecten y deja de improvisar. Aprende a usar la IA para darles forma sin perder tu voz propia.
           </p>
           <div className={styles.actions}>
-            <a className={styles.primaryCta} href="#registro">REGISTRARME GRATIS <span>→</span></a>
+            <a className={styles.primaryCta} href="#formulario">REGISTRARME GRATIS <span>→</span></a>
             <a className={styles.secondaryCta} href="#aprenderas">Ver lo que aprenderás</a>
           </div>
           <p className={styles.microcopy}>Sin costo · Clase en línea · Nivel inicial</p>
@@ -78,17 +78,17 @@ export default function PowerPointDesdeCeroPage() {
         <div className={styles.learningGrid}>
           {learnings.map((item) => <article key={item.number}><b>{item.number}</b><h3>{item.title}</h3><p>{item.copy}</p></article>)}
         </div>
-        <a className={styles.inlineCta} href="#registro">REGISTRARME GRATIS <span>→</span></a>
+        <a className={styles.inlineCta} href="#formulario">REGISTRARME GRATIS <span>→</span></a>
       </section>
 
       <section className={styles.beforeAfter}>
         <div><p className={styles.sectionEyebrow}>DE LA IDEA A LA PRESENTACIÓN</p><h2>No necesitas empezar<br />con una diapositiva en blanco.</h2><p>Aprende a usar la IA como apoyo para estructurar tus ideas y después darles tu toque personal en PowerPoint.</p></div>
-        <div><div className={styles.flow}><article><small>ANTES</small><strong>Muchas ideas<br />sin orden</strong></article><b>→</b><article className={styles.flowAccent}><small>DESPUÉS</small><strong>Una presentación<br />clara y atractiva</strong></article></div><a className={styles.transformationCta} href="#registro">REGISTRARME GRATIS <span>→</span></a></div>
+        <div><div className={styles.flow}><article><small>ANTES</small><strong>Muchas ideas<br />sin orden</strong></article><b>→</b><article className={styles.flowAccent}><small>DESPUÉS</small><strong>Una presentación<br />clara y atractiva</strong></article></div><a className={styles.transformationCta} href="#formulario">REGISTRARME GRATIS <span>→</span></a></div>
       </section>
 
       <section className={styles.register} id="registro">
         <div><Brand inverse /><p className={styles.sectionEyebrow}>CLASE GRATUITA EN LÍNEA</p><h2>Tu próxima presentación puede empezar hoy.</h2><p>Regístrate para apartar tu lugar y recibir los detalles de acceso.</p><div className={styles.registerDate}>MARTES 29 DE DICIEMBRE · 1:00 P. M. · CDMX</div></div>
-        <div>
+        <div id="formulario">
           <PowerPointRegistrationForm />
         </div>
       </section>
